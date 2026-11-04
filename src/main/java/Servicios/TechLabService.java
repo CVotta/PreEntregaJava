@@ -30,7 +30,7 @@ public class TechLabService {
         String sql = "INSERT INTO productos (nombre, precio, stock, tipo_producto) VALUES (?, ?, ?, ?)";
 
         try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement pstmt = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            PreparedStatement pstmt = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, nombre);
             pstmt.setDouble(2, precio);
@@ -54,8 +54,8 @@ public class TechLabService {
         String sql = "SELECT * FROM productos";
 
         try (Connection conexion = ConexionDB.obtenerConexion();
-             Statement stmt = conexion.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+            Statement stmt = conexion.createStatement();
+            ResultSet rs = stmt.executeQuery(sql)) {
 
             System.out.println(CYAN + "\n=================== LISTA DE PRODUCTOS ===================" + RESET);
             boolean hayProductos = false;
@@ -89,7 +89,7 @@ public class TechLabService {
         String sqlSelect = "SELECT * FROM productos WHERE id = ?";
 
         try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement pstmt = conexion.prepareStatement(sqlSelect)) {
+            PreparedStatement pstmt = conexion.prepareStatement(sqlSelect)) {
 
             pstmt.setInt(1, id);
             ResultSet rs = pstmt.executeQuery();
@@ -137,7 +137,7 @@ public class TechLabService {
         String sql = "DELETE FROM productos WHERE id = ?";
 
         try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement pstmt = conexion.prepareStatement(sql)) {
+            PreparedStatement pstmt = conexion.prepareStatement(sql)) {
 
             pstmt.setInt(1, id);
             int filasAfectadas = pstmt.executeUpdate();
@@ -248,13 +248,13 @@ public class TechLabService {
 
     public void listarPedidos() {
         String sql = "SELECT p.id, p.cliente, p.total, p.fecha, pr.nombre, d.cantidad " +
-                     "FROM pedidos p " +
-                     "JOIN detalles_pedido d ON p.id = d.pedido_id " +
-                     "JOIN productos pr ON d.producto_id = pr.id";
+                    "FROM pedidos p " +
+                    "JOIN detalles_pedido d ON p.id = d.pedido_id " +
+                    "JOIN productos pr ON d.producto_id = pr.id";
 
         try (Connection conexion = ConexionDB.obtenerConexion();
-             Statement stmt = conexion.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+            Statement stmt = conexion.createStatement();
+            ResultSet rs = stmt.executeQuery(sql)) {
 
             System.out.println(CYAN + "\n=================== LISTA DE PEDIDOS ===================" + RESET);
             boolean hayPedidos = false;
