@@ -2,8 +2,11 @@ package Main;
 
 import Servicios.TechLabService;
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 public class Main {
+    private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
+
     // Colores ANSI para la interfaz
     public static final String RESET = "\u001B[0m";
     public static final String CYAN = "\u001B[36m";
@@ -16,19 +19,19 @@ public class Main {
         int opcion = 0;
 
         do {
-            System.out.println(CYAN + "\n╔══════════════════════════════════════════════════════════════╗" + RESET);
-            System.out.println(CYAN + "║               SISTEMA DE GESTIÓN - TECHLAB                   ║" + RESET);
-            System.out.println(CYAN + "╠══════════════════════════════════════════════════════════════╣" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  1) Agregar producto                                         " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  2) Listar productos                                         " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  3) Buscar/Actualizar producto                               " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  4) Eliminar producto                                        " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  5) Crear un pedido                                          " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  6) Listar pedidos                                           " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  7) Eliminar pedido                                          " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "║" + RESET + "  8) Salir                                                    " + CYAN + "║" + RESET);
-            System.out.println(CYAN + "╚══════════════════════════════════════════════════════════════╝" + RESET);
-            System.out.print(AMARILLO + "👉 Elija una opción: " + RESET);
+            LOGGER.info(CYAN + "\n╔══════════════════════════════════════════════════════════════╗" + RESET);
+            LOGGER.info(CYAN + "║               SISTEMA DE GESTIÓN - TECHLAB                   ║" + RESET);
+            LOGGER.info(CYAN + "╠══════════════════════════════════════════════════════════════╣" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  1) Agregar producto                                         " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  2) Listar productos                                         " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  3) Buscar/Actualizar producto                               " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  4) Eliminar producto                                        " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  5) Crear un pedido                                          " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  6) Listar pedidos                                           " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  7) Eliminar pedido                                          " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "║" + RESET + "  8) Salir                                                    " + CYAN + "║" + RESET);
+            LOGGER.info(CYAN + "╚══════════════════════════════════════════════════════════════╝" + RESET);
+            LOGGER.info(AMARILLO + "👉 Elija una opción: " + RESET);
 
             try {
                 opcion = Integer.parseInt(scanner.nextLine());
@@ -56,13 +59,13 @@ public class Main {
                         service.eliminarPedido(scanner);
                         break;
                     case 8:
-                        System.out.println(VERDE + "\n¡Gracias por utilizar TechLab! Saliendo del sistema..." + RESET);
+                        LOGGER.info(VERDE + "\n¡Gracias por utilizar TechLab! Saliendo del sistema..." + RESET);
                         break;
                     default:
-                        System.out.println(AMARILLO + "⚠️ Opción no válida. Por favor, elija entre 1 y 8." + RESET);
+                        LOGGER.warning(AMARILLO + "⚠️ Opción no válida. Por favor, elija entre 1 y 8." + RESET);
                 }
             } catch (NumberFormatException e) {
-                System.out.println(AMARILLO + "⚠️ Error: Debe ingresar un número válido correspondiente al menú." + RESET);
+                LOGGER.warning(AMARILLO + "⚠️ Error: Debe ingresar un número válido correspondiente al menú." + RESET);
             }
 
         } while (opcion != 8);
