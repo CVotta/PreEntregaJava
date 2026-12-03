@@ -5,6 +5,7 @@ import Productos.Producto;
 import Productos.ProductoEstandar;
 import Servicios.CatalogoPedidoService;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -31,23 +33,23 @@ public class FarmaciaController {
         return service.listarProductos();
     }
 
+    @GetMapping("/productos/stock-bajo")
+    public List<Producto> listarProductosStockBajo(@RequestParam(defaultValue = "5") int minimo) {
+        return service.listarProductosConStockBajo(minimo);
+    }
+
     @GetMapping("/productos/{id}")
     public Producto obtenerProducto(@PathVariable int id) {
         return service.obtenerProducto(id);
     }
 
     @PostMapping("/productos")
-    public ResponseEntity<Producto> crearProducto(@RequestBody Producto producto) {
+    public ResponseEntity<ProductoEstandar> crearProducto(@RequestBody ProductoEstandar producto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.crearProducto(producto));
     }
 
-    @PostMapping("/productos-estandar")
-    public ResponseEntity<ProductoEstandar> crearProductoEstandar(@RequestBody ProductoEstandar producto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.crearProductoEstandar(producto));
-    }
-
     @PutMapping("/productos/{id}")
-    public Producto actualizarProducto(@PathVariable int id, @RequestBody Producto producto) {
+    public Producto actualizarProducto(@PathVariable int id, @RequestBody ProductoEstandar producto) {
         return service.actualizarProducto(id, producto);
     }
 
@@ -58,12 +60,17 @@ public class FarmaciaController {
     }
 
     @GetMapping("/pedidos")
-    public List<Pedido> listarPedidos() {
-        return service.listarPedidos();
+    public List<Pedido> listarPedidos(@RequestParam(required = false) String cliente) {
+        return service.listarPedidos(cliente);
     }
 
     @PostMapping("/pedidos")
     public ResponseEntity<Pedido> crearPedido(@RequestBody Pedido pedido) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.crearPedido(pedido));
+    }
+
+    @PutMapping("/pedidos/{id}/estado")
+    public Pedido actualizarEstadoPedido(@PathVariable int id, @RequestBody Map<String, String> body) {
+        return service.actualizarEstadoPedido(id, body.get("estado"));
     }
 }

@@ -27,6 +27,11 @@ public class ProductoEstandar extends Producto {
         this.categoria = categoria;
     }
 
+    public ProductoEstandar(String nombre, String descripcion, double precio, int stock, String categoria, String imagenUrl) {
+        super(nombre, descripcion, precio, stock, imagenUrl);
+        this.categoria = categoria;
+    }
+
     public String getCategoria() { return categoria; }
     public void setCategoria(String categoria) { this.categoria = categoria; }
 

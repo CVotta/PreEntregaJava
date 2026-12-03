@@ -21,11 +21,17 @@ public class Producto {
     @Column(nullable = false)
     private String nombre;
 
+    @Column(length = 500)
+    private String descripcion;
+
     @Column(nullable = false)
     private double precio;
 
     @Column(nullable = false)
     private int stock;
+
+    @Column(name = "imagen_url", length = 500)
+    private String imagenUrl;
 
     public Producto() {
     }
@@ -43,17 +49,31 @@ public class Producto {
         this.stock = stock;
     }
 
+    public Producto(String nombre, String descripcion, double precio, int stock, String imagenUrl) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.stock = stock;
+        this.imagenUrl = imagenUrl;
+    }
+
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+
     public double getPrecio() { return precio; }
     public void setPrecio(double precio) { this.precio = precio; }
 
     public int getStock() { return stock; }
     public void setStock(int stock) { this.stock = stock; }
+
+    public String getImagenUrl() { return imagenUrl; }
+    public void setImagenUrl(String imagenUrl) { this.imagenUrl = imagenUrl; }
 
     @Override
     public String toString() {
